@@ -1,9 +1,77 @@
 Oficjalna dokmunentacja o Playwright – https://playwright.dev/docs/intro
 Darmowy zbiór materiałów o Playwright – https://jaktestowac.pl/darmowy-playwright/
 
+Darmowy kurs o języku TypeScript – skondensowane i ekspesowe wprowadzenie – https://jaktestowac.pl/tsx
+Oficjalna dokumentacja o instalacji Playwright – https://playwright.dev/docs/intro
+npmjs.com to oficjalny rejestr pakietów dla ekosystemu Node.js, umożliwiający programistom instalowanie, udostępnianie i zarządzanie bibliotekami JavaScript – https://www.npmjs.com/
+Playwright w npmjs.com – https://www.npmjs.com/package/playwright
+Moduły które opublikowaliśmy w npmjs.com – https://www.npmjs.com/org/jaktestowac.pl
+
 playwrite - to biblioteka
 playwrite Test - caly framework zawiera test runner, raporty, retry, trace viewer, ui mode i wiele innych. 
 Uwaga! Dziala tylko z Type script i Java!
 
+Playwrite komunikuje sie  przegladarka za pomoca roznych protokolow Websocket
 
+Moze pobierac errory z konsoli FE
+|Lapanie ruchu sieciowego 
 
+Przegladarka -> Ruch sieciowy -> Backend
+
+Test Playwright -> Przegladarka -> Ruch sieciowy (tu PW pobiera dane z Backendu jesli zwraca 500) -> Backend
+
+npm init playwright@latest - automatycznie tworzy projekt testow
+plik package.json - zawiera infomacje na temat zainstalowanych paczek, modulow, autorow...
+
+-----
+playwright.config.ts - konfuguracja PW ->
+jest w nim lista przegladarek w ktorych kazdy test jest uruchamiany
+/* Configure projects for major browsers */
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
+
+- komenda npx playwright test uruchamia wszystkie testy w folderze 'test', mozna ja dodac do pliku package.json i uruchamias testy za pomoca komendy: npm run test 
+mozemy uruchamias za pomoca okreslonego tagu lub projektu
+  "scripts": {
+    "test": "npx playwright test"
+  },
+
+  - w tym pliku jest fullyParallel: true
+  oznacza ze wszystkie testy sa uruchamiane w tym samym czasie, rownolegle: run 3 test 3 workerów
+  fullyParallel: false oznacza uruchomienie testow jeden po drugim run 3 test 1 worker, dluzej trwa
+
+forbidOnly - uzywane do puszczania testow lokalnie, jak puszczam wszystkie testy to uruchsmia sie tylko 
+ten jeden test z test.only nie wrzucsmy tego do MR
+test.describe("Simple set of tests", () => {
+  test.only("test 1", async ({ page }) => {...
+forbidOnly: !!process.env.CI 
+!!process.env.CI  - domyslna zmienna srodowiskowa, mozna ustawic na true
+
+retries: process.env.CI ? 2 : 0, jesli jakis test zfailuje to puszczany jest jeszcze raz, powtorzenie 2 razy CI a lokalnie na 0
+------
+  - test describe oznacza ze mozemy nadawac marki dla testow i puszczac tylko dana grupe testow np smoke testy
+  
+test.describe("Smoke tests", () => {
+  test("test 1", async ({ page }) => {....
+
+  reporter: [[ 'html' ], [ 'list' ]], test results sa generowane do pliku html i dodatkowow 
+  w Test Results [zakladka obok terminala] wyswietlaja sie w sekwensji jeden po drugim
+
+  trace: 'on-first-retry', plik z testami ktore zakonczyly sie niepowodzeniem i zostaly uruchomione
+  jeszcze raz
+
+  Flaky tests jak sobie z nimi radzic
+  https://jaktestowac.pl/lesson/pw1s01l03b/
