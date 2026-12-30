@@ -1,5 +1,9 @@
+Oficjalna dokmunentacja o Playwright – https://playwright.dev/docs/intro
+Darmowy zbiór materiałów o Playwright – https://jaktestowac.pl/darmowy-playwright/
+
 playwrite - to biblioteka
 playwrite Test - caly framework zawiera test runner, raporty, retry, trace viewer, ui mode i wiele innych. 
 Uwaga! Dziala tylko z Type script i Java!
+
 
 
